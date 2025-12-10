@@ -26,20 +26,58 @@ Frontend şu adreste çalışacak: `http://localhost:3000`
 
 ### 2. Port Forwarding (İnternete Açma)
 
-#### Seçenek 1: Dev Tunnels (Önerilen - Windows)
+#### Seçenek 1: Dev Tunnels (Önerilen - Windows) ✅
 
-1. Visual Studio Code veya Azure Dev Tunnels kullanın
-2. Frontend için port 3000'i forward edin
-3. Backend için port 8080'i forward edin
+**Adım 1: Backend Tunnel Oluşturma**
 
-**Dev Tunnels Komutları:**
+1. Yeni bir terminal açın
+2. Backend tunnel'ı başlatın:
 ```bash
-# Frontend tunnel
-devtunnels host -p 3000 --allow-anonymous
-
-# Backend tunnel (yeni terminal)
 devtunnels host -p 8080 --allow-anonymous
 ```
+
+3. Tunnel URL'ini kopyalayın (örn: `https://xxxxx-8080.euw.devtunnels.ms`)
+4. Bu URL'i not edin - backend tunnel URL'i
+
+**Adım 2: Frontend Tunnel Oluşturma**
+
+1. Yeni bir terminal açın
+2. Frontend tunnel'ı başlatın:
+```bash
+devtunnels host -p 3000 --allow-anonymous
+```
+
+3. Tunnel URL'ini kopyalayın (örn: `https://yyyyy-3000.euw.devtunnels.ms`)
+4. Bu URL'i not edin - frontend tunnel URL'i
+
+**Adım 3: Environment Variables Güncelleme** ✅ (YAPILDI)
+
+Frontend `.env.local` dosyası güncellendi:
+```env
+NEXT_PUBLIC_API_URL=https://j01f0wl8-8080.euw.devtunnels.ms
+NEXT_PUBLIC_WS_URL=wss://j01f0wl8-8080.euw.devtunnels.ms
+NEXT_PUBLIC_GOOGLE_CLIENT_ID=311796118207-nm8o50d2pioq8l7jra72f7mv1lo3878s.apps.googleusercontent.com
+```
+
+**Adım 4: Backend CORS Güncelleme** ✅ (YAPILDI)
+
+Backend `src/index.ts` dosyasında CORS'a frontend tunnel URL'i eklendi:
+```typescript
+app.use(cors({
+  origin: [
+    'http://localhost:3000',
+    'http://127.0.0.1:3000',
+    'https://j01f0wl8-3000.euw.devtunnels.ms', // Frontend tunnel URL
+  ],
+  credentials: true,
+}));
+```
+
+**Önemli Notlar:**
+- Backend tunnel URL'i HTTPS ise, WebSocket URL'i `wss://` ile başlamalı
+- Frontend tunnel URL'i HTTPS ise, API URL'i `https://` ile başlamalı
+- Her iki tunnel da aynı anda çalışmalı
+- Tunnel URL'leri her seferinde değişebilir, yeniden oluşturduğunuzda güncelleyin
 
 #### Seçenek 2: ngrok
 
