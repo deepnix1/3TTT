@@ -25,24 +25,12 @@ const app = express();
 const PORT = process.env.PORT || 8080;
 
 // Middleware
-// CORS: Allow localhost (development) and Render URLs (production)
-const allowedOrigins = [
-  'http://localhost:3000',
-  'http://127.0.0.1:3000',
-  process.env.FRONTEND_URL, // Will be set in production
-].filter(Boolean) as string[];
-
+// CORS: Allow localhost for local development and port forwarding
 app.use(cors({
-  origin: (origin, callback) => {
-    // Allow requests with no origin (like mobile apps or curl requests)
-    if (!origin) return callback(null, true);
-    
-    if (allowedOrigins.includes(origin) || process.env.NODE_ENV === 'development') {
-      callback(null, true);
-    } else {
-      callback(new Error('Not allowed by CORS'));
-    }
-  },
+  origin: [
+    'http://localhost:3000',
+    'http://127.0.0.1:3000',
+  ],
   credentials: true,
 }));
 app.use(express.json());
