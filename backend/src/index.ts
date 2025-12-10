@@ -25,11 +25,12 @@ const app = express();
 const PORT = process.env.PORT || 8080;
 
 // Middleware
-// CORS: Allow localhost for local development and port forwarding
+// CORS: Allow localhost for local development and dev tunnels
 app.use(cors({
   origin: [
     'http://localhost:3000',
     'http://127.0.0.1:3000',
+    'https://j01f0wl8-3000.euw.devtunnels.ms', // Frontend dev tunnel
   ],
   credentials: true,
 }));
