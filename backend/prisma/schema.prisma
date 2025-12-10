@@ -1,0 +1,339 @@
+// Prisma Schema for UTTT Canton Game Platform
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// User identity and authentication
+model User {
+  id                String    @id @default(uuid())
+  email             String    @unique
+  googleSub         String    @unique // Google OAuth subject ID
+  publicKey         String?   @unique // Ed25519 64-hex public key (set during onboarding)
+  partyId           String?   @unique // Canton PartyID (set during onboarding)
+  displayName       String?
+  photoURL          String?
+  username          String?
+  avatarUrl         String?
+  totalGames        Int       @default(0)
+  wins              Int       @default(0)
+  losses            Int       @default(0)
+  draws             Int       @default(0)
+  winRate           Float     @default(0)
+  totalEarnings     Float     @default(0)
+  bestStreak        Int       @default(0)
+  currentStreak     Int       @default(0)
+  mustProveIdentity Boolean   @default(false)
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  sessions      Session[]
+  vault         Vault?
+  stakeIntents  StakeIntent[]
+  matchesAsA    Match[]       @relation("PlayerA")
+  matchesAsB    Match[]       @relation("PlayerB")
+
+  @@index([email])
+  @@index([googleSub])
+  @@index([partyId])
+}
+
+// Session management (single active session rule)
+model Session {
+  id           String   @id @default(uuid())
+  userId       String
+  sessionToken String   @unique
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  expiresAt    DateTime
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, isActive])
+  @@index([sessionToken])
+}
+
+// Vault balance mirror (off-ledger cache)
+model Vault {
+  id               String   @id @default(uuid())
+  userId           String   @unique
+  availableBalance String   @default("0.0000000000") // Decimal(10) as string
+  lockedBalance    String   @default("0.0000000000") // Decimal(10) as string
+  ledgerContractId String?  // Latest Vault contract ID on ledger
+  updatedAt        DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+// Stake intent lifecycle
+model StakeIntent {
+  id            String   @id @default(uuid())
+  userId        String
+  usdTier       Int      // 5, 10, 25, 50, 100, 250, 500, 750, 1000
+  ccNeeded      String   // Decimal(10) as string
+  priceUsdPerCC String   // Price snapshot
+  priceSource   String   // "CMC" or "COINGECKO"
+  status        String   @default("PENDING") // PENDING, AUTHORIZED, USED, EXPIRED
+  createdAt     DateTime @default(now())
+  expiresAt     DateTime
+
+  user         User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  matchesAsA   Match[] @relation("StakeIntentA")
+  matchesAsB   Match[] @relation("StakeIntentB")
+
+  @@index([userId, status])
+  @@index([status, expiresAt])
+}
+
+// Match record
+model Match {
+  id                String    @id @default(uuid())
+  matchId           String    @unique // UUIDv7 for ordering
+  playerAId         String
+  playerBId         String
+  stakeIntentAId    String
+  stakeIntentBId    String
+  stakeCC           String    // Decimal(10) as string
+  organizerFeePct   String    @default("0.05") // 5%
+  status            String    @default("PENDING") // PENDING, IN_PROGRESS, FINISHED, CANCELLED
+  winner            String?   // "A" or "B" or null
+  ledgerContractId  String?   // MatchContract CID
+  ledgerTxId        String?   // Settlement transaction ID
+  createdAt         DateTime  @default(now())
+  startedAt         DateTime?
+  finishedAt        DateTime?
+
+  playerA      User        @relation("PlayerA", fields: [playerAId], references: [id])
+  playerB      User        @relation("PlayerB", fields: [playerBId], references: [id])
+  stakeIntentA StakeIntent @relation("StakeIntentA", fields: [stakeIntentAId], references: [id])
+  stakeIntentB StakeIntent @relation("StakeIntentB", fields: [stakeIntentBId], references: [id])
+  gameState    GameState?
+
+  @@index([matchId])
+  @@index([playerAId])
+  @@index([playerBId])
+  @@index([status])
+}
+
+// Game state (off-ledger)
+model GameState {
+  id                    String   @id @default(uuid())
+  matchId               String   @unique
+  currentTurn           String   // "A" or "B"
+  globalBoard           String   @default("[[null,null,null],[null,null,null],[null,null,null]]") // JSON
+  localBoards           String   @default("[]") // JSON array of 9 3x3 boards
+  nextTargetBoardIndex  Int      @default(-1) // -1 = free choice
+  moves                 String   @default("[]") // JSON array of move objects
+  winner                String?  // "A" or "B" or null
+  status                String   @default("PENDING") // PENDING, IN_PROGRESS, FINISHED
+  lastMoveAt            DateTime?
+  gameHash              String?  // SHA256 of full state
+  updatedAt             DateTime @updatedAt
+
+  match Match @relation(fields: [matchId], references: [matchId], onDelete: Cascade)
+
+  @@index([matchId])
+}
+
+// System maintenance mode
+model SystemConfig {
+  id                  String   @id @default(uuid())
+  key                 String   @unique
+  value               String
+  updatedAt           DateTime @updatedAt
+  updatedBy           String?
+
+  @@index([key])
+}
+
+// Audit log for critical operations
+model AuditLog {
+  id          String   @id @default(uuid())
+  userId      String?
+  action      String   // LOGIN, STAKE_CREATE, MATCH_START, SETTLEMENT, etc.
+  details     String   @db.Text // JSON
+  ipAddress   String?
+  userAgent   String?
+  createdAt   DateTime @default(now())
+
+  @@index([userId, createdAt])
+  @@index([action, createdAt])
+}
+
+
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// User identity and authentication
+model User {
+  id                String    @id @default(uuid())
+  email             String    @unique
+  googleSub         String    @unique // Google OAuth subject ID
+  publicKey         String?   @unique // Ed25519 64-hex public key (set during onboarding)
+  partyId           String?   @unique // Canton PartyID (set during onboarding)
+  displayName       String?
+  photoURL          String?
+  username          String?
+  avatarUrl         String?
+  totalGames        Int       @default(0)
+  wins              Int       @default(0)
+  losses            Int       @default(0)
+  draws             Int       @default(0)
+  winRate           Float     @default(0)
+  totalEarnings     Float     @default(0)
+  bestStreak        Int       @default(0)
+  currentStreak     Int       @default(0)
+  mustProveIdentity Boolean   @default(false)
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  sessions      Session[]
+  vault         Vault?
+  stakeIntents  StakeIntent[]
+  matchesAsA    Match[]       @relation("PlayerA")
+  matchesAsB    Match[]       @relation("PlayerB")
+
+  @@index([email])
+  @@index([googleSub])
+  @@index([partyId])
+}
+
+// Session management (single active session rule)
+model Session {
+  id           String   @id @default(uuid())
+  userId       String
+  sessionToken String   @unique
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  expiresAt    DateTime
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, isActive])
+  @@index([sessionToken])
+}
+
+// Vault balance mirror (off-ledger cache)
+model Vault {
+  id               String   @id @default(uuid())
+  userId           String   @unique
+  availableBalance String   @default("0.0000000000") // Decimal(10) as string
+  lockedBalance    String   @default("0.0000000000") // Decimal(10) as string
+  ledgerContractId String?  // Latest Vault contract ID on ledger
+  updatedAt        DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+// Stake intent lifecycle
+model StakeIntent {
+  id            String   @id @default(uuid())
+  userId        String
+  usdTier       Int      // 5, 10, 25, 50, 100, 250, 500, 750, 1000
+  ccNeeded      String   // Decimal(10) as string
+  priceUsdPerCC String   // Price snapshot
+  priceSource   String   // "CMC" or "COINGECKO"
+  status        String   @default("PENDING") // PENDING, AUTHORIZED, USED, EXPIRED
+  createdAt     DateTime @default(now())
+  expiresAt     DateTime
+
+  user         User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  matchesAsA   Match[] @relation("StakeIntentA")
+  matchesAsB   Match[] @relation("StakeIntentB")
+
+  @@index([userId, status])
+  @@index([status, expiresAt])
+}
+
+// Match record
+model Match {
+  id                String    @id @default(uuid())
+  matchId           String    @unique // UUIDv7 for ordering
+  playerAId         String
+  playerBId         String
+  stakeIntentAId    String
+  stakeIntentBId    String
+  stakeCC           String    // Decimal(10) as string
+  organizerFeePct   String    @default("0.05") // 5%
+  status            String    @default("PENDING") // PENDING, IN_PROGRESS, FINISHED, CANCELLED
+  winner            String?   // "A" or "B" or null
+  ledgerContractId  String?   // MatchContract CID
+  ledgerTxId        String?   // Settlement transaction ID
+  createdAt         DateTime  @default(now())
+  startedAt         DateTime?
+  finishedAt        DateTime?
+
+  playerA      User        @relation("PlayerA", fields: [playerAId], references: [id])
+  playerB      User        @relation("PlayerB", fields: [playerBId], references: [id])
+  stakeIntentA StakeIntent @relation("StakeIntentA", fields: [stakeIntentAId], references: [id])
+  stakeIntentB StakeIntent @relation("StakeIntentB", fields: [stakeIntentBId], references: [id])
+  gameState    GameState?
+
+  @@index([matchId])
+  @@index([playerAId])
+  @@index([playerBId])
+  @@index([status])
+}
+
+// Game state (off-ledger)
+model GameState {
+  id                    String   @id @default(uuid())
+  matchId               String   @unique
+  currentTurn           String   // "A" or "B"
+  globalBoard           String   @default("[[null,null,null],[null,null,null],[null,null,null]]") // JSON
+  localBoards           String   @default("[]") // JSON array of 9 3x3 boards
+  nextTargetBoardIndex  Int      @default(-1) // -1 = free choice
+  moves                 String   @default("[]") // JSON array of move objects
+  winner                String?  // "A" or "B" or null
+  status                String   @default("PENDING") // PENDING, IN_PROGRESS, FINISHED
+  lastMoveAt            DateTime?
+  gameHash              String?  // SHA256 of full state
+  updatedAt             DateTime @updatedAt
+
+  match Match @relation(fields: [matchId], references: [matchId], onDelete: Cascade)
+
+  @@index([matchId])
+}
+
+// System maintenance mode
+model SystemConfig {
+  id                  String   @id @default(uuid())
+  key                 String   @unique
+  value               String
+  updatedAt           DateTime @updatedAt
+  updatedBy           String?
+
+  @@index([key])
+}
+
+// Audit log for critical operations
+model AuditLog {
+  id          String   @id @default(uuid())
+  userId      String?
+  action      String   // LOGIN, STAKE_CREATE, MATCH_START, SETTLEMENT, etc.
+  details     String   @db.Text // JSON
+  ipAddress   String?
+  userAgent   String?
+  createdAt   DateTime @default(now())
+
+  @@index([userId, createdAt])
+  @@index([action, createdAt])
+}
+
+

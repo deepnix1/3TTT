@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Match Found</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#833cf6",
+              "background-light": "#f7f5f8",
+              "background-dark": "#171022",
+            },
+            fontFamily: {
+              "display": ["Space Grotesk", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings:
+            'FILL' 0,
+            'wght' 400,
+            'GRAD' 0,
+            'opsz' 24
+        }
+    </style>
+</head>
+<body class="bg-background-dark font-display">
+<div class="relative flex h-screen w-full flex-col items-center justify-center overflow-hidden">
+<!-- Background Grid -->
+<div class="absolute inset-0 z-0 bg-background-dark bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:3rem_3rem]"></div>
+<div class="absolute inset-0 z-0 bg-gradient-to-b from-transparent via-transparent to-background-dark"></div>
+<div class="absolute inset-0 z-0 bg-gradient-to-r from-transparent via-transparent to-background-dark"></div>
+<div class="z-10 flex w-full max-w-5xl flex-col items-center justify-center p-4 md:p-8">
+<!-- MATCH FOUND Banner -->
+<div class="mb-12 w-full max-w-lg">
+<div class="flex items-center justify-center rounded-lg border border-primary/50 bg-primary/20 px-6 py-3 shadow-[0_0_20px_theme(colors.primary/0.5)]">
+<h1 class="font-display text-4xl font-bold leading-tight tracking-wider text-white">MATCH FOUND</h1>
+</div>
+</div>
+<!-- Main Content: Players vs Bet -->
+<div class="flex w-full items-center justify-between">
+<!-- Player One -->
+<div class="flex flex-1 justify-start">
+<div class="flex w-full max-w-xs flex-col items-center gap-4">
+<div class="relative">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full h-36 w-36 ring-4 ring-primary" data-alt="Abstract profile picture for player one" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAJ-5Qi1c5qlG5iOyMV8iyi-xVguwtnERc638U0k-FdbVt2zceouyWZWHRyen5rXSrUiRSIJnFEoSWdppfBVGxYtmYrZWXXS0KGIvShbG1dDcuANi0ZQfcxbRmKCtFL9Azv_FwCIeQCPQ4ZWBrcSH8t_W0XZYQUgdV-Hprze03RrHdoz7WCwchHJ0ceZnpKfusGJtIFofLd6e9CqcN4UgegonyDWB7g666idjY5h9mC-SyOuAPKqYsS1e645BS9UOO9EQQ-JtufY6Q");'></div>
+<div class="absolute inset-0 rounded-full shadow-[0_0_25px_5px_theme(colors.primary)] opacity-70"></div>
+</div>
+<div class="flex flex-col items-center justify-center">
+<p class="text-white text-2xl font-bold leading-tight tracking-[-0.015em] text-center">PLAYER_ONE</p>
+<p class="text-[#a790cb] text-lg font-normal leading-normal text-center">Rank: 1850 MMR</p>
+</div>
+</div>
+</div>
+<!-- Center Section: VS and Bet -->
+<div class="flex flex-col items-center gap-4 px-8">
+<h1 class="text-white tracking-light text-6xl font-bold leading-tight text-center">VS</h1>
+<div class="flex flex-col items-center rounded-xl border border-white/10 bg-white/5 p-4 backdrop-blur-sm">
+<p class="text-sm font-medium uppercase tracking-widest text-[#a790cb]">Wager</p>
+<h1 class="text-white text-[22px] font-bold leading-tight tracking-[-0.015em] text-center pt-1 text-amber-300">0.5 ETH</h1>
+</div>
+</div>
+<!-- Player Two -->
+<div class="flex flex-1 justify-end">
+<div class="flex w-full max-w-xs flex-col items-center gap-4">
+<div class="relative">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full h-36 w-36 ring-4 ring-cyan-400" data-alt="Abstract profile picture for player two" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAsxbGof5BCHGxNIRqruWELJvsKJKDA7jEOBEe5QdC_0H3GViFUf5-6o_2O2LFEbRdJKPVl7HSHR5cxo4cejaLxUMCA4siitN5klxYTx8u1HSAnP2AUtN21vE6ub9aCWyHzVpMvAVFwxdiBO8_Ou8kpIFaVSxS8koIOdTzC87xH6c_V50BRBRpRZUsVF7QNQUoRsxMj4M1ZDyFCj4S6ePJXVwDfGVzOaRSk3CqMvWVzD5jlycXB3SgHk4f4d3ObCKO8ApfWwgmh4Qs");'></div>
+<div class="absolute inset-0 rounded-full shadow-[0_0_25px_5px_theme(colors.cyan.400)] opacity-70"></div>
+</div>
+<div class="flex flex-col items-center justify-center">
+<p class="text-white text-2xl font-bold leading-tight tracking-[-0.015em] text-center">PLAYER_TWO</p>
+<p class="text-[#a790cb] text-lg font-normal leading-normal text-center">Rank: 1825 MMR</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Transition Cue -->
+<div class="mt-16 flex flex-col items-center gap-2">
+<p class="text-lg text-white/80">Game starts in...</p>
+<p class="text-5xl font-bold text-white">3</p>
+</div>
+</div>
+</div>
+</body></html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>VS Screen</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script>tailwind.config = {darkMode: "class", theme: {extend: {colors: {primary: "#2C097F", "background-light": "#f6f6f8", "background-dark": "#151022"}, fontFamily: {display: "Inter"}, borderRadius: {DEFAULT: "0.25rem", lg: "0.5rem", xl: "0.75rem", full: "9999px"}, animation: { "spin-slow": "spin 30s linear infinite", "pulse-slow": "pulse 5s cubic-bezier(0.4, 0, 0.6, 1) infinite", "radar-pulse": "radar 4s ease-out infinite" }, keyframes: { radar: { "0%": { transform: "scale(0.1)", opacity: "0" }, "50%": { opacity: "0.7" }, "100%": { transform: "scale(1)", opacity: "0" } } }}}}</script>
+<style>
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-[#0D1117] font-display text-white">
+<div class="relative flex h-screen w-full flex-col items-center justify-center overflow-hidden">
+<div class="absolute inset-0 z-0 overflow-hidden">
+<div class="absolute inset-0 bg-[#0D1117] bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(120,119,198,0.3),rgba(255,255,255,0))] opacity-50 backdrop-blur-3xl"></div>
+<div class="absolute -left-1/4 -top-1/4 h-1/2 w-1/2 animate-spin-slow rounded-full bg-gradient-to-br from-[#FF00FF] to-transparent opacity-10 blur-3xl"></div>
+<div class="absolute -right-1/4 -bottom-1/4 h-1/2 w-1/2 animate-spin-slow rounded-full bg-gradient-to-tl from-[#00FFFF] to-transparent opacity-10 blur-3xl [animation-direction:reverse]"></div>
+<div class="absolute inset-0 flex items-center justify-center">
+<div class="relative h-[600px] w-[600px] md:h-[800px] md:w-[800px]">
+<div class="absolute inset-0 animate-[radar-pulse_6s_ease-out_infinite] rounded-full border border-[#00FFFF]/20"></div>
+<div class="absolute inset-0 animate-[radar-pulse_6s_ease-out_2s_infinite] rounded-full border border-[#FF00FF]/20"></div>
+<div class="absolute inset-0 animate-[radar-pulse_6s_ease-out_4s_infinite] rounded-full border border-white/10"></div>
+</div>
+</div>
+<div class="absolute left-1/2 top-1/2 h-96 w-96 -translate-x-1/2 -translate-y-1/2 animate-pulse-slow rounded-full bg-primary/20 blur-3xl"></div>
+</div>
+<div class="relative z-10 grid w-full max-w-7xl grid-cols-1 items-center gap-8 px-4 md:grid-cols-11 md:gap-0 md:px-8">
+<div class="flex w-full flex-col items-center justify-center gap-6 md:col-span-5">
+<div class="flex flex-col items-center gap-4">
+<div class="relative">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full h-32 w-32 md:h-40 md:w-40 border-4 border-[#FF00FF]" data-alt="Opponent's profile avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuC0n_keYX_zqxLESKsGSGYXYpZM8OYYQ5Ozh0iZej25O2zSg0kAHT15mdNwBIEir534S0aLdg9iQiEmLA25hY2YQUlHEUDfPTZru_OhZfHeNFXEmE2Npk3LyqO0FUmNlKRqTuCaXWSCa_09j-mRAdUtKCBcea9Xys9N8OH16PgaiZdGqwvJC2k7U16jDWzNjDl1utBfKLjxbfDKkyhbYL7blSqAXvCIG3v002e4Tgk6G7VVkNey0cInDIXTd3Ol-S-LR_0hsNMXlIU");'></div>
+<div class="absolute inset-0 rounded-full shadow-[0_0_20px_4px_rgba(255,0,255,0.7)]"></div>
+</div>
+<div class="flex flex-col items-center justify-center">
+<p class="text-white text-2xl md:text-3xl font-bold leading-tight tracking-[-0.015em] text-center">OpponentUsername</p>
+<p class="text-[#a790cb] text-lg font-normal leading-normal text-center">Gold II</p>
+</div>
+</div>
+<div class="flex w-full max-w-sm flex-wrap gap-4 px-4 py-3">
+<div class="flex min-w-[120px] flex-1 basis-[fit-content] flex-col gap-2 rounded-lg border border-[#FF00FF]/50 bg-white/5 p-4 items-center text-center backdrop-blur-sm">
+<p class="text-white tracking-light text-3xl font-bold leading-tight">102</p>
+<div class="flex items-center gap-2">
+<p class="text-[#a790cb] text-sm font-normal leading-normal">Wins</p>
+</div>
+</div>
+<div class="flex min-w-[120px] flex-1 basis-[fit-content] flex-col gap-2 rounded-lg border border-[#FF00FF]/50 bg-white/5 p-4 items-center text-center backdrop-blur-sm">
+<p class="text-white tracking-light text-3xl font-bold leading-tight">88</p>
+<div class="flex items-center gap-2">
+<p class="text-[#a790cb] text-sm font-normal leading-normal">Losses</p>
+</div>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-center md:col-span-1">
+<h1 class="text-white tracking-light text-7xl md:text-8xl font-bold leading-tight text-center" style="text-shadow: 0 0 10px rgba(255, 255, 255, 0.5), 0 0 20px rgba(131, 60, 246, 0.5);">VS</h1>
+</div>
+<div class="flex w-full flex-col items-center justify-center gap-6 md:col-span-5">
+<div class="flex flex-col items-center gap-4">
+<div class="relative">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full h-32 w-32 md:h-40 md:w-40 border-4 border-[#00FFFF]" data-alt="Player's profile avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuA02dicoaV9npQYhk-wLRFm-sxwYOIDWg5XsYsVlNYFyAO0GYzBMtvp1fx39I5ji21C86dKxwOEmrRdUdX1fqKSu9juPj6dgdqpLUwlXj5ZdKfTD0l3QKlG2uR6XWhjrhdjqM4X1u7FXktDvyoPq-7tBNoHespLXbNnJxYRPcV8IOp000r6x4q-3s9WYrJHVEJYCuMPrMIsPu_y-PO_GPM-vO_y5LqBuvdXSlDar7gXsCK4y5mszOo0PqKJfSQL3PFyMIprsg4q5W4");'></div>
+<div class="absolute inset-0 rounded-full shadow-[0_0_20px_4px_rgba(0,255,255,0.7)]"></div>
+</div>
+<div class="flex flex-col items-center justify-center">
+<p class="text-white text-2xl md:text-3xl font-bold leading-tight tracking-[-0.015em] text-center">PlayerUsername</p>
+<p class="text-[#a790cb] text-lg font-normal leading-normal text-center">Platinum IV</p>
+</div>
+</div>
+<div class="flex w-full max-w-sm flex-wrap gap-4 px-4 py-3">
+<div class="flex min-w-[120px] flex-1 basis-[fit-content] flex-col gap-2 rounded-lg border border-[#00FFFF]/50 bg-white/5 p-4 items-center text-center backdrop-blur-sm">
+<p class="text-white tracking-light text-3xl font-bold leading-tight">54</p>
+<div class="flex items-center gap-2">
+<p class="text-[#a790cb] text-sm font-normal leading-normal">Wins</p>
+</div>
+</div>
+<div class="flex min-w-[120px] flex-1 basis-[fit-content] flex-col gap-2 rounded-lg border border-[#00FFFF]/50 bg-white/5 p-4 items-center text-center backdrop-blur-sm">
+<p class="text-white tracking-light text-3xl font-bold leading-tight">30</p>
+<div class="flex items-center gap-2">
+<p class="text-[#a790cb] text-sm font-normal leading-normal">Losses</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+</body></html>

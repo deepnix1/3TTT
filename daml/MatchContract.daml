@@ -1,0 +1,109 @@
+-- MatchContract.daml
+-- Represents a match between two players with locked stakes
+
+module MatchContract where
+
+import DA.Optional (Optional, Some)
+import DA.Assert (assertMsg)
+
+template MatchContract
+  with
+    operator        : Party
+    playerA         : Party
+    playerB         : Party
+    stakeCC         : Decimal
+    organizerFeePct : Decimal
+    status          : Text
+    winner          : Optional Party
+    matchId         : Text
+  where
+    signatory operator, playerA, playerB
+
+    ensure stakeCC > 0.0 && organizerFeePct >= 0.0 && organizerFeePct <= 1.0
+
+    key (operator, matchId) : (Party, Text)
+    maintainer key._1
+
+    -- Nonconsuming choice to query match status
+    nonconsuming choice GetMatchStatus : Text
+      controller operator
+      do
+        return status
+
+    choice StartMatch : ContractId MatchContract
+      controller operator
+      do
+        assertMsg "match must be pending" (status == "PENDING")
+        create this with status = "IN_PROGRESS"
+
+    choice SettleMatch : ContractId MatchContract
+      with winnerParty : Party
+      controller operator
+      do
+        assertMsg "match must be in progress" (status == "IN_PROGRESS")
+        assertMsg "winner must be valid player" (winnerParty == playerA || winnerParty == playerB)
+        
+        create this with
+          status = "FINISHED"
+          winner = Some winnerParty
+
+    choice CancelMatch : ContractId MatchContract
+      controller operator
+      do
+        assertMsg "can only cancel pending matches" (status == "PENDING")
+        create this with status = "CANCELLED"
+
+
+
+module MatchContract where
+
+import DA.Optional (Optional, Some)
+import DA.Assert (assertMsg)
+
+template MatchContract
+  with
+    operator        : Party
+    playerA         : Party
+    playerB         : Party
+    stakeCC         : Decimal
+    organizerFeePct : Decimal
+    status          : Text
+    winner          : Optional Party
+    matchId         : Text
+  where
+    signatory operator, playerA, playerB
+
+    ensure stakeCC > 0.0 && organizerFeePct >= 0.0 && organizerFeePct <= 1.0
+
+    key (operator, matchId) : (Party, Text)
+    maintainer key._1
+
+    -- Nonconsuming choice to query match status
+    nonconsuming choice GetMatchStatus : Text
+      controller operator
+      do
+        return status
+
+    choice StartMatch : ContractId MatchContract
+      controller operator
+      do
+        assertMsg "match must be pending" (status == "PENDING")
+        create this with status = "IN_PROGRESS"
+
+    choice SettleMatch : ContractId MatchContract
+      with winnerParty : Party
+      controller operator
+      do
+        assertMsg "match must be in progress" (status == "IN_PROGRESS")
+        assertMsg "winner must be valid player" (winnerParty == playerA || winnerParty == playerB)
+        
+        create this with
+          status = "FINISHED"
+          winner = Some winnerParty
+
+    choice CancelMatch : ContractId MatchContract
+      controller operator
+      do
+        assertMsg "can only cancel pending matches" (status == "PENDING")
+        create this with status = "CANCELLED"
+

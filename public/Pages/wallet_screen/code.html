@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Wallet Screen</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#833cf6",
+            "background-light": "#f7f5f8",
+            "background-dark": "#171023",
+          },
+          fontFamily: {
+            "display": ["Inter", "sans-serif"]
+          },
+          borderRadius: {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings:
+        'FILL' 0,
+        'wght' 400,
+        'GRAD' 0,
+        'opsz' 24
+    }
+  </style>
+</head>
+<body class="font-display bg-background-light dark:bg-background-dark">
+<div class="relative flex h-auto min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+<div class="layout-container flex h-full grow flex-col">
+<div class="flex flex-1 justify-center py-5">
+<div class="layout-content-container flex flex-col max-w-[960px] flex-1">
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-white/10 px-10 py-3">
+<div class="flex items-center gap-4 text-white">
+<div class="size-6 text-primary">
+<svg fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path d="M24 45.8096C19.6865 45.8096 15.4698 44.5305 11.8832 42.134C8.29667 39.7376 5.50128 36.3314 3.85056 32.3462C2.19985 28.361 1.76794 23.9758 2.60947 19.7452C3.451 15.5145 5.52816 11.6284 8.57829 8.5783C11.6284 5.52817 15.5145 3.45101 19.7452 2.60948C23.9758 1.76795 28.361 2.19986 32.3462 3.85057C36.3314 5.50129 39.7376 8.29668 42.134 11.8833C44.5305 15.4698 45.8096 19.6865 45.8096 24L24 24L24 45.8096Z" fill="currentColor"></path>
+</svg>
+</div>
+<h2 class="text-white text-lg font-bold leading-tight tracking-[-0.015em]">UT3</h2>
+</div>
+<div class="flex items-center gap-8">
+<div class="hidden md:flex items-center gap-9">
+<a class="text-white/70 text-sm font-medium leading-normal hover:text-white transition-colors" href="#">Dashboard</a>
+<a class="text-white/70 text-sm font-medium leading-normal hover:text-white transition-colors" href="#">Play</a>
+<a class="text-white/70 text-sm font-medium leading-normal hover:text-white transition-colors" href="#">Leaderboard</a>
+<a class="text-white text-sm font-medium leading-normal" href="#">Wallet</a>
+</div>
+<div class="hidden sm:flex gap-2">
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold leading-normal tracking-[0.015em] hover:bg-primary/90 transition-colors">
+<span class="truncate">Create Game</span>
+</button>
+<button class="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 bg-[#312249] text-white/70 hover:text-white hover:bg-[#3f2c5c] transition-colors gap-2 text-sm font-bold leading-normal tracking-[0.015em] min-w-0 px-2.5">
+<span class="material-symbols-outlined text-xl">notifications</span>
+</button>
+<button class="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 bg-[#312249] text-white/70 hover:text-white hover:bg-[#3f2c5c] transition-colors gap-2 text-sm font-bold leading-normal tracking-[0.015em] min-w-0 px-2.5">
+<span class="material-symbols-outlined text-xl">settings</span>
+</button>
+</div>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10" data-alt="User avatar with abstract gradient" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDh4b_N1tPuGcIUUSNPaWB7QLPwCYQLXMVEoZHLz3LALHSx165ciQ8wkxfU7CgjxfKI_ziT9vGr5eiCGn_7qMnNXaGOkPHL3f2SfX2YEYydFeeQl8ZaKVrk1eXbWwWpD8u4CcC5WJCRgyqkyktEHeUz8fWtDGdQ2S3SYOrLxm5cerQ649lappE8sHr_mD4r951yIpmprI2xZOV2I9nhmbd_52Thsrrm-JtcKi8QkDqI9oSJz4o99Tg9AeYg8CMbeVhG0RPbqkTfkMU");'></div>
+</div>
+</header>
+<main class="flex flex-col gap-8 p-4 md:p-8">
+<div class="flex flex-wrap justify-between items-center gap-4">
+<p class="text-white text-4xl font-black leading-tight tracking-[-0.033em] min-w-72">Wallet</p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<div class="lg:col-span-2">
+<div class="flex flex-col items-stretch justify-start rounded-xl shadow-[0_0_4px_rgba(0,0,0,0.1)] bg-[#231834] overflow-hidden">
+<div class="flex flex-col md:flex-row items-center justify-between gap-4 p-6">
+<div class="flex flex-col gap-1 w-full">
+<p class="text-white text-lg font-bold leading-tight tracking-[-0.015em]">Total Balance</p>
+<p class="text-[#a790cb] text-3xl font-bold leading-tight tracking-[-0.02em]">$1,234.56 USD</p>
+<p class="text-[#a790cb]/80 text-sm font-normal leading-normal">Balance updated just now</p>
+</div>
+<div class="flex w-full md:w-auto gap-4">
+<button class="flex w-full items-center justify-center gap-2 rounded-lg h-12 px-6 bg-white/10 text-white text-sm font-bold leading-normal tracking-[0.015em] hover:bg-white/20 transition-colors">
+<span class="material-symbols-outlined">south_west</span>
+<span class="truncate">Deposit</span>
+</button>
+<button class="flex w-full items-center justify-center gap-2 rounded-lg h-12 px-6 bg-white/10 text-white text-sm font-bold leading-normal tracking-[0.015em] hover:bg-white/20 transition-colors">
+<span class="material-symbols-outlined">north_east</span>
+<span class="truncate">Withdraw</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<div class="lg:col-span-1">
+<div class="flex flex-col h-full bg-[#231834] rounded-xl p-6">
+<p class="text-[#a790cb] text-sm font-normal leading-normal pb-2">Your Wallet Address</p>
+<div class="flex items-center gap-4 bg-transparent justify-between">
+<div class="flex items-center gap-4 overflow-hidden">
+<p class="text-white text-base font-normal leading-normal flex-1 truncate">0xAbC...123</p>
+</div>
+<div class="shrink-0">
+<button class="text-[#a790cb] hover:text-white flex size-7 items-center justify-center transition-colors">
+<span class="material-symbols-outlined text-xl">content_copy</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-4">
+<h3 class="text-white text-2xl font-bold leading-tight tracking-[-0.015em] px-4">Transaction History</h3>
+<div class="flex flex-col bg-[#231834] rounded-xl overflow-hidden">
+<div class="grid grid-cols-12 items-center gap-4 px-4 py-3 text-sm font-medium text-[#a790cb] border-b border-white/10">
+<div class="col-span-4">Type</div>
+<div class="col-span-3 text-right">Amount</div>
+<div class="col-span-3 text-right">Status</div>
+<div class="col-span-2 text-right">Date</div>
+</div>
+<div class="flex flex-col">
+<div class="grid grid-cols-12 items-center gap-4 px-4 min-h-16 border-b border-white/10 hover:bg-white/5 transition-colors">
+<div class="col-span-4 flex items-center gap-3">
+<div class="flex items-center justify-center size-8 rounded-full bg-green-500/20 text-green-400">
+<span class="material-symbols-outlined text-base">south_west</span>
+</div>
+<span class="text-white text-base font-normal leading-normal truncate">Deposit</span>
+</div>
+<div class="col-span-3 text-right text-white font-medium">+ $250.00</div>
+<div class="col-span-3 text-right">
+<span class="inline-flex items-center gap-1.5 rounded-full bg-green-500/10 px-2 py-1 text-xs font-medium text-green-400">
+<span class="size-1.5 rounded-full bg-green-500"></span> Completed
+                      </span>
+</div>
+<div class="col-span-2 text-right text-[#a790cb]">Oct 24, 2023</div>
+</div>
+<div class="grid grid-cols-12 items-center gap-4 px-4 min-h-16 border-b border-white/10 hover:bg-white/5 transition-colors">
+<div class="col-span-4 flex items-center gap-3">
+<div class="flex items-center justify-center size-8 rounded-full bg-red-500/20 text-red-400">
+<span class="material-symbols-outlined text-base">north_east</span>
+</div>
+<span class="text-white text-base font-normal leading-normal truncate">Withdrawal</span>
+</div>
+<div class="col-span-3 text-right text-white font-medium">- $100.00</div>
+<div class="col-span-3 text-right">
+<span class="inline-flex items-center gap-1.5 rounded-full bg-green-500/10 px-2 py-1 text-xs font-medium text-green-400">
+<span class="size-1.5 rounded-full bg-green-500"></span> Completed
+                      </span>
+</div>
+<div class="col-span-2 text-right text-[#a790cb]">Oct 22, 2023</div>
+</div>
+<div class="grid grid-cols-12 items-center gap-4 px-4 min-h-16 border-b border-white/10 hover:bg-white/5 transition-colors">
+<div class="col-span-4 flex items-center gap-3">
+<div class="flex items-center justify-center size-8 rounded-full bg-purple-500/20 text-purple-400">
+<span class="material-symbols-outlined text-base">trophy</span>
+</div>
+<span class="text-white text-base font-normal leading-normal truncate">Winnings</span>
+</div>
+<div class="col-span-3 text-right text-white font-medium">+ $50.00</div>
+<div class="col-span-3 text-right">
+<span class="inline-flex items-center gap-1.5 rounded-full bg-green-500/10 px-2 py-1 text-xs font-medium text-green-400">
+<span class="size-1.5 rounded-full bg-green-500"></span> Completed
+                      </span>
+</div>
+<div class="col-span-2 text-right text-[#a790cb]">Oct 21, 2023</div>
+</div>
+<div class="grid grid-cols-12 items-center gap-4 px-4 min-h-16 border-b border-white/10 hover:bg-white/5 transition-colors">
+<div class="col-span-4 flex items-center gap-3">
+<div class="flex items-center justify-center size-8 rounded-full bg-green-500/20 text-green-400">
+<span class="material-symbols-outlined text-base">south_west</span>
+</div>
+<span class="text-white text-base font-normal leading-normal truncate">Deposit</span>
+</div>
+<div class="col-span-3 text-right text-white font-medium">+ $500.00</div>
+<div class="col-span-3 text-right">
+<span class="inline-flex items-center gap-1.5 rounded-full bg-yellow-500/10 px-2 py-1 text-xs font-medium text-yellow-400">
+<span class="size-1.5 rounded-full bg-yellow-500"></span> Pending
+                      </span>
+</div>
+<div class="col-span-2 text-right text-[#a790cb]">Oct 20, 2023</div>
+</div>
+</div>
+<div class="flex justify-center p-4">
+<button class="flex items-center justify-center gap-2 rounded-lg h-10 px-4 bg-white/10 text-white text-sm font-bold leading-normal tracking-[0.015em] hover:bg-white/20 transition-colors">
+<span class="truncate">Load More</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+</div>
+</div>
+</div>
+</div>
+</body></html>

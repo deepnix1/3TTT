@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Post-Match Summary - Loss</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#833cf6",
+              "background-light": "#f7f5f8",
+              "background-dark": "#171022",
+            },
+            fontFamily: {
+              "display": ["Inter", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .energy-burst {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 200%;
+            height: 200%;
+            transform: translate(-50%, -50%);
+            background: radial-gradient(circle, rgba(131, 60, 246, 0.4) 0%, rgba(131, 60, 246, 0) 60%);
+            z-index: -1;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="font-display">
+<div class="relative flex h-auto min-h-screen w-full flex-col bg-background-light dark:bg-background-dark group/design-root overflow-x-hidden">
+<div class="layout-container flex h-full grow flex-col">
+<div class="px-4 sm:px-10 md:px-20 lg:px-40 flex flex-1 justify-center py-5">
+<div class="layout-content-container flex flex-col max-w-[960px] flex-1">
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-white/10 px-6 sm:px-10 py-3">
+<div class="flex items-center gap-4 text-white">
+<div class="size-4 text-primary">
+<svg fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M24 4H6V17.3333V30.6667H24V44H42V30.6667V17.3333H24V4Z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+<h2 class="text-white text-lg font-bold leading-tight tracking-[-0.015em]">UTTT</h2>
+</div>
+<div class="hidden md:flex flex-1 justify-end gap-8">
+<div class="flex items-center gap-9">
+<a class="text-white/80 hover:text-white text-sm font-medium leading-normal transition-colors" href="#">Dashboard</a>
+<a class="text-white/80 hover:text-white text-sm font-medium leading-normal transition-colors" href="#">Leaderboards</a>
+</div>
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-white/5 text-white text-sm font-bold leading-normal tracking-[0.015em] hover:bg-white/10 transition-colors">
+<span class="truncate">$1,234.56</span>
+</button>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10" data-alt="User's profile picture, a vibrant abstract swirl" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDwaH3J6sa5Kki-knQPa-GWpKeQg5CpwNvw_xA7PlqLIw1WFzAZ8bGFeC4gbS87q3XsvMgBzTiQ-DiXe2HlL-CGc8GXEf_PEjIR5Kb2TJCq2Q3EfWQAujiC73emtdAI_2lEW4lF4UmtXzNz1aKSXACLSgThbXlcZefdkG7ZNeu1sK6A1ERnN23hK67W_J41edAbzb5fO9eNpI6yAe-zm6MDmUT3Codxf5Llo2-2NDyW7gsWfiJQwMXw5g_GbKUwiefrVX7hKSUHR4Q");'></div>
+</div>
+</header>
+<main class="flex-1 flex flex-col items-center justify-center py-10 sm:py-16">
+<h1 class="text-red-500 tracking-light text-4xl sm:text-5xl font-bold leading-tight text-center pb-8 pt-6 [text-shadow:0_0_15px_rgba(239,68,68,0.7)]">DEFEAT</h1>
+<div class="relative w-full flex justify-center items-center gap-4 sm:gap-8 mb-10 px-4">
+<div class="flex flex-col gap-3 items-center opacity-60">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full w-20 h-20 sm:w-24 sm:h-24 filter grayscale" data-alt="Loser's avatar, a person looking disappointed" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDwaH3J6sa5Kki-knQPa-GWpKeQg5CpwNvw_xA7PlqLIw1WFzAZ8bGFeC4gbS87q3XsvMgBzTiQ-DiXe2HlL-CGc8GXEf_PEjIR5Kb2TJCq2Q3EfWQAujiC73emtdAI_2lEW4lF4UmtXzNz1aKSXACLSgThbXlcZefdkG7ZNeu1sK6A1ERnN23hK67W_J41edAbzb5fO9eNpI6yAe-zm6MDmUT3Codxf5Llo2-2NDyW7gsWfiJQwMXw5g_GbKUwiefrVX7hKSUHR4Q");'></div>
+<div class="flex flex-col items-center justify-center text-center">
+<p class="text-white text-lg sm:text-xl font-medium leading-tight tracking-[-0.015em]">PlayerOne</p>
+<p class="text-white/50 text-sm font-normal leading-normal">Defeated</p>
+</div>
+</div>
+<span class="text-white/50 text-3xl font-light">vs</span>
+<div class="flex flex-col gap-4 items-center relative z-10">
+<div class="relative">
+<div class="energy-burst"></div>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full w-28 h-28 sm:w-36 sm:h-36 border-4 border-primary shadow-lg shadow-primary/20" data-alt="Winner's avatar, a person with a confident smile" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuB7vi2G6ji7KqXF3nA8oUjoGiq4Xzo574kTWDs09NCjgwNTuMzdDmLTeFMZ-sMpPa410RW25mXtEGmE_XuSykIsGHPBXVDoCzyjBgfHcOXVItRWN5UsC6gG2WUN5trOyLWvCJkvh6jg5Y9nUxaw-D7-fDueQq_DoEIixSUKlYgScbQkhIR6llVB5Xm7n-VNKwBh64QsxnslMKvgqvrO2dquKdHdFOKXZfyXAvay48Mnp2v-elp1ewSj8ixuJxEEDElY3_sdQFwDiCk");'></div>
+</div>
+<div class="flex flex-col items-center justify-center text-center">
+<p class="text-white text-xl sm:text-[22px] font-bold leading-tight tracking-[-0.015em]">PlayerTwo</p>
+<p class="text-primary text-base font-medium leading-normal">Winner</p>
+</div>
+</div>
+</div>
+<div class="w-full max-w-2xl px-4 flex flex-col gap-4">
+<div class="flex flex-wrap gap-4">
+<div class="flex min-w-[158px] flex-1 flex-col gap-2 rounded-lg p-4 sm:p-6 border border-white/10 bg-white/5">
+<p class="text-white/70 text-base font-medium leading-normal">Payout</p>
+<p class="text-red-500 tracking-light text-2xl font-bold leading-tight">-$5.00</p>
+</div>
+<div class="flex min-w-[158px] flex-1 flex-col gap-2 rounded-lg p-4 sm:p-6 border border-white/10 bg-white/5">
+<p class="text-white/70 text-base font-medium leading-normal">Moves</p>
+<p class="text-white tracking-light text-2xl font-bold leading-tight">38</p>
+</div>
+<div class="flex min-w-[158px] flex-1 flex-col gap-2 rounded-lg p-4 sm:p-6 border border-white/10 bg-white/5">
+<p class="text-white/70 text-base font-medium leading-normal">Time Elapsed</p>
+<p class="text-white tracking-light text-2xl font-bold leading-tight">02:15</p>
+</div>
+<div class="flex min-w-[158px] flex-1 flex-col gap-2 rounded-lg p-4 sm:p-6 border border-white/10 bg-white/5">
+<p class="text-white/70 text-base font-medium leading-normal">Mini-Boards Won</p>
+<p class="text-white tracking-light text-2xl font-bold leading-tight">3/9</p>
+</div>
+</div>
+<div class="flex flex-col gap-3 rounded-lg p-4 sm:p-6 border border-white/10 bg-white/5 mt-2">
+<div class="flex justify-between items-center">
+<p class="text-white/70 text-base font-medium leading-normal">Experience</p>
+<p class="text-red-500 text-base font-bold">-50 XP</p>
+</div>
+<div class="w-full bg-white/10 rounded-full h-2.5">
+<div class="bg-primary h-2.5 rounded-full" style="width: 45%"></div>
+</div>
+</div>
+</div>
+<div class="w-full max-w-2xl px-4 flex flex-col sm:flex-row items-center justify-center gap-4 mt-10">
+<button class="w-full sm:w-auto flex-1 flex items-center justify-center gap-2 rounded-lg h-12 px-6 bg-primary text-white text-base font-bold leading-normal tracking-wide hover:bg-primary/90 transition-colors">
+<span class="material-symbols-outlined">replay</span>
+<span>Play Again</span>
+</button>
+<button class="w-full sm:w-auto flex-1 flex items-center justify-center gap-2 rounded-lg h-12 px-6 bg-white/10 text-white text-base font-medium leading-normal tracking-wide hover:bg-white/20 transition-colors">
+<span class="material-symbols-outlined">dashboard</span>
+<span>Return to Dashboard</span>
+</button>
+<button class="w-full sm:w-auto flex items-center justify-center gap-2 rounded-lg h-12 px-6 bg-transparent text-white/70 text-base font-medium leading-normal tracking-wide hover:bg-white/10 hover:text-white transition-colors">
+<span class="material-symbols-outlined">slideshow</span>
+<span>Watch Replay</span>
+</button>
+</div>
+</main>
+</div>
+</div>
+</div>
+</div>
+
+</body></html>

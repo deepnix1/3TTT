@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Matchmaking Screen</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#833cf6",
+                        "background-light": "#f7f5f8",
+                        "background-dark": "#0A101F",
+                        "electric-blue": "#00BFFF",
+                        "turquoise": "#40E0D0",
+                        "magenta": "#D946EF",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .glow-circle {
+            box-shadow: 0 0 20px 0px rgba(0, 191, 255, 0.4), 0 0 40px 0px rgba(217, 70, 239, 0.3);
+        }
+    </style>
+</head>
+<body class="font-display bg-background-light dark:bg-background-dark text-white antialiased">
+<div class="relative flex min-h-screen w-full flex-col items-center justify-center overflow-hidden p-4">
+<!-- Background Gradient Effects -->
+<div class="absolute top-0 left-0 -translate-x-1/4 -translate-y-1/4 w-96 h-96 rounded-full bg-electric-blue/20 blur-3xl opacity-50"></div>
+<div class="absolute bottom-0 right-0 translate-x-1/4 translate-y-1/4 w-96 h-96 rounded-full bg-magenta/20 blur-3xl opacity-50"></div>
+<!-- User Profile Snippet -->
+<div class="absolute top-6 right-6 flex items-center gap-3 rounded-full bg-white/5 p-2 pr-4 backdrop-blur-sm border border-white/10">
+<img alt="User avatar" class="h-10 w-10 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCcWyivauwdzGMekExqsyYZWRO2pbgsscLQXbPrmFL_fuc8wJvf3qJJyMtpYK3ORBIzskhxEdM3JQjtWooiN5g6gDiRwhcCAhcL0H4C0zKvgY1HJfpP24cDS_Ug2N160qqZnNFv6u4qWy5WJwQ4b_FVZjmGKhY8Wo5cpZkiJpqpNs8rjyBlTFQ2aXf9iDC83nT7LYQBGi-kdehHENARodbx_fxCwJeQd0NZjlhNp3GHu4UwUk4PntET40umNGqUQoQ0gIULt1Za07g"/>
+<span class="text-sm font-medium text-gray-200">PlayerOne</span>
+</div>
+<div class="relative z-10 flex w-full max-w-2xl flex-col items-center">
+<!-- Headline -->
+<h1 class="text-white tracking-tight text-[32px] font-bold text-center pb-6">SEARCHING FOR OPPONENT...</h1>
+<!-- Central Animation -->
+<div class="relative my-8 flex h-64 w-64 items-center justify-center">
+<div class="absolute h-full w-full rounded-full border border-electric-blue/20 animate-spin [animation-duration:8s] [animation-timing-function:linear]"></div>
+<div class="absolute h-48 w-48 rounded-full border border-turquoise/20 animate-spin [animation-duration:6s] [animation-direction:reverse] [animation-timing-function:linear]"></div>
+<div class="absolute h-32 w-32 rounded-full border border-magenta/20 animate-ping opacity-50"></div>
+<div class="flex h-32 w-32 items-center justify-center rounded-full bg-electric-blue/10 backdrop-blur-md glow-circle">
+<span class="material-symbols-outlined text-electric-blue text-6xl">person_search</span>
+</div>
+</div>
+<!-- Info Pods Wrapper -->
+<div class="my-6 grid w-full grid-cols-1 gap-6 md:grid-cols-2">
+<!-- Est. Wait Time -->
+<div class="flex flex-col items-center gap-3 rounded-xl border border-white/10 bg-white/5 p-6 backdrop-blur-sm">
+<p class="text-base font-normal leading-normal text-gray-400">Est. Wait Time</p>
+<div class="flex items-center gap-2">
+<p class="text-white text-4xl font-bold tracking-tight">00:35</p>
+</div>
+</div>
+<!-- Bet Amount -->
+<div class="flex flex-col items-center gap-3 rounded-xl border border-white/10 bg-white/5 p-6 backdrop-blur-sm">
+<p class="text-base font-medium leading-normal text-gray-400">Bet Amount</p>
+<p class="text-turquoise tracking-light text-4xl font-bold leading-tight">1.5 ETH</p>
+</div>
+</div>
+<!-- Cancel Button -->
+<div class="mt-8 flex justify-center">
+<button class="flex h-12 min-w-[160px] cursor-pointer items-center justify-center overflow-hidden rounded-lg bg-white/10 px-6 text-sm font-bold leading-normal tracking-[0.015em] text-gray-300 transition-colors hover:bg-red-500/20 hover:text-white border border-white/10 hover:border-red-500/50">
+<span class="truncate">Cancel Search</span>
+</button>
+</div>
+</div>
+</div>
+</body></html>

@@ -1,0 +1,143 @@
+-- Vault.daml
+-- Manages CC token balances (available + locked)
+
+module Vault where
+
+import DA.Assert (assertMsg)
+
+template Vault
+  with
+    owner            : Party
+    availableBalance : Decimal      -- CC available (10 decimals)
+    lockedBalance    : Decimal      -- CC locked for matches
+  where
+    signatory owner
+
+    ensure availableBalance >= 0.0 && lockedBalance >= 0.0
+
+    key owner : Party
+    maintainer key
+
+    -- Nonconsuming choice to query balance without modifying contract
+    nonconsuming choice GetBalance : (Decimal, Decimal)
+      controller owner
+      do
+        return (availableBalance, lockedBalance)
+
+    choice Deposit : ContractId Vault
+      with amount : Decimal
+      controller owner
+      do
+        assertMsg "amount must be positive" (amount > 0.0)
+        create this with availableBalance = availableBalance + amount
+
+    choice Withdraw : ContractId Vault
+      with amount : Decimal
+      controller owner
+      do
+        assertMsg "insufficient available funds" (availableBalance >= amount)
+        create this with availableBalance = availableBalance - amount
+
+    choice LockStake : ContractId Vault
+      with amount : Decimal
+      controller owner
+      do
+        assertMsg "insufficient available funds for lock" (availableBalance >= amount)
+        create this with 
+          availableBalance = availableBalance - amount
+          lockedBalance = lockedBalance + amount
+
+    choice UnlockStake : ContractId Vault
+      with amount : Decimal
+      controller owner
+      do
+        assertMsg "insufficient locked funds" (lockedBalance >= amount)
+        create this with 
+          availableBalance = availableBalance + amount
+          lockedBalance = lockedBalance - amount
+
+    choice CreditWinnings : ContractId Vault
+      with amount : Decimal
+      controller owner
+      do
+        assertMsg "amount must be positive" (amount > 0.0)
+        create this with availableBalance = availableBalance + amount
+
+    choice DeductLoss : ContractId Vault
+      with amount : Decimal
+      controller owner
+      do
+        assertMsg "insufficient locked funds" (lockedBalance >= amount)
+        create this with lockedBalance = lockedBalance - amount
+
+
+
+module Vault where
+
+import DA.Assert (assertMsg)
+
+template Vault
+  with
+    owner            : Party
+    availableBalance : Decimal      -- CC available (10 decimals)
+    lockedBalance    : Decimal      -- CC locked for matches
+  where
+    signatory owner
+
+    ensure availableBalance >= 0.0 && lockedBalance >= 0.0
+
+    key owner : Party
+    maintainer key
+
+    -- Nonconsuming choice to query balance without modifying contract
+    nonconsuming choice GetBalance : (Decimal, Decimal)
+      controller owner
+      do
+        return (availableBalance, lockedBalance)
+
+    choice Deposit : ContractId Vault
+      with amount : Decimal
+      controller owner
+      do
+        assertMsg "amount must be positive" (amount > 0.0)
+        create this with availableBalance = availableBalance + amount
+
+    choice Withdraw : ContractId Vault
+      with amount : Decimal
+      controller owner
+      do
+        assertMsg "insufficient available funds" (availableBalance >= amount)
+        create this with availableBalance = availableBalance - amount
+
+    choice LockStake : ContractId Vault
+      with amount : Decimal
+      controller owner
+      do
+        assertMsg "insufficient available funds for lock" (availableBalance >= amount)
+        create this with 
+          availableBalance = availableBalance - amount
+          lockedBalance = lockedBalance + amount
+
+    choice UnlockStake : ContractId Vault
+      with amount : Decimal
+      controller owner
+      do
+        assertMsg "insufficient locked funds" (lockedBalance >= amount)
+        create this with 
+          availableBalance = availableBalance + amount
+          lockedBalance = lockedBalance - amount
+
+    choice CreditWinnings : ContractId Vault
+      with amount : Decimal
+      controller owner
+      do
+        assertMsg "amount must be positive" (amount > 0.0)
+        create this with availableBalance = availableBalance + amount
+
+    choice DeductLoss : ContractId Vault
+      with amount : Decimal
+      controller owner
+      do
+        assertMsg "insufficient locked funds" (lockedBalance >= amount)
+        create this with lockedBalance = lockedBalance - amount
+

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Player Dashboard - UTTT</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#833cf6",
+                        "background-light": "#f7f5f8",
+                        "background-dark": "#171022",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings:
+            'FILL' 0,
+            'wght' 400,
+            'GRAD' 0,
+            'opsz' 24
+        }
+    </style>
+</head>
+<body class="font-display bg-background-light dark:bg-background-dark">
+<div class="relative flex h-auto min-h-screen w-full flex-col overflow-x-hidden">
+<div class="layout-container flex h-full grow flex-col">
+<!-- TopNavBar -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-white/10 px-6 sm:px-10 lg:px-20 py-4">
+<div class="flex items-center gap-4 text-white">
+<div class="size-6 text-primary">
+<svg fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M24 4H6V17.3333V30.6667H24V44H42V30.6667V17.3333H24V4Z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+<h2 class="text-white text-xl font-bold leading-tight tracking-[-0.015em]">UTTT</h2>
+</div>
+<div class="hidden md:flex flex-1 justify-center gap-8">
+<div class="flex items-center gap-9">
+<a class="text-white text-sm font-medium leading-normal transition-colors hover:text-primary" href="#">Dashboard</a>
+<a class="text-white/70 text-sm font-medium leading-normal transition-colors hover:text-primary" href="#">Leaderboards</a>
+<a class="text-white/70 text-sm font-medium leading-normal transition-colors hover:text-primary" href="#">History</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10" data-alt="User avatar with abstract background" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAIdJK4NuMpyIdrDwR7B2E5vZY18qMkImbMhxO2mEougDZZ0khJvdQ4FsPwbS0JMbJNsWRzwLu5ZH2pRMOQtoFWdI8QK_wLDSSI62sKHHp23cNCGue9EdXp0IMD0rI-anpsBVHksJmb5LvUdwR65s5roP9NoPDyWAtcY5azyCqP_WsON-yCZd9IiQmw9LMn7nDEm4bY9wBrMTbPX3CjFh63xsB6yiMF1BRk0AmHshfaVY0RH67Uwu_UFTDyzXjO4p-8K8n2fy4y8Ks");'></div>
+<button class="md:hidden text-white">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</header>
+<main class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<!-- Left Column: Profile & Stats -->
+<div class="flex flex-col gap-6">
+<!-- ProfileHeader -->
+<div class="flex flex-col p-6 rounded-xl bg-[#231834]/50 border border-white/10 @container">
+<div class="flex w-full items-center gap-4">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full flex-shrink-0 size-24" data-alt="User avatar with abstract background" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBCzHb4DYypyeqLY_uCwuwUa3fUGhgaMXdkCfcxw3HOIm_EOeaIa-Ihd8Boce8YMxj0BkeUqt2o_jei9EOmgKIsv88J2wibsQXBNLbrUnhAUuGU7x6WXKPnGJ5EF6AbKqTgMM5Gv7z5OT4jN0hC8ErPeNu7yfkfSuI_HytN9zqWRnkhEbmeuG1gDTeqnbBk6tseC5ULIYpX9vD9-EZaFU2dVC5JBsCZ030czzio76MkHz-oDQAlGahO9r-nthNj14aPkP5DxnIF9xQ");'></div>
+<div class="flex flex-col justify-center">
+<p class="text-white text-2xl font-bold leading-tight tracking-[-0.015em]">xX_ProGamer_Xx</p>
+<p class="text-[#a790cb] text-base font-normal leading-normal">Diamond II</p>
+</div>
+</div>
+<button class="mt-4 flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-[#312249] text-white text-sm font-bold leading-normal tracking-[0.015em] hover:bg-[#463168] transition-colors">
+<span class="truncate">Edit Profile</span>
+</button>
+</div>
+<!-- ProfileStats -->
+<div class="p-2 rounded-xl bg-[#231834]/50 border border-white/10">
+<div class="flex flex-wrap gap-3 p-2">
+<div class="flex min-w-[111px] flex-1 basis-[fit-content] flex-col gap-2 rounded-lg border border-[#463168] p-3 items-start">
+<p class="text-white tracking-light text-2xl font-bold leading-tight">65%</p>
+<div class="flex items-center gap-2">
+<p class="text-[#a790cb] text-sm font-normal leading-normal">Win/Loss Ratio</p>
+</div>
+</div>
+<div class="flex min-w-[111px] flex-1 basis-[fit-content] flex-col gap-2 rounded-lg border border-[#463168] p-3 items-start">
+<p class="text-white tracking-light text-2xl font-bold leading-tight">128</p>
+<div class="flex items-center gap-2">
+<p class="text-[#a790cb] text-sm font-normal leading-normal">Total Matches</p>
+</div>
+</div>
+<div class="flex min-w-[111px] flex-1 basis-[fit-content] flex-col gap-2 rounded-lg border border-[#463168] p-3 items-start">
+<p class="text-white tracking-light text-2xl font-bold leading-tight">5</p>
+<div class="flex items-center gap-2">
+<p class="text-[#a790cb] text-sm font-normal leading-normal">Current Streak</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Earned Badges -->
+<div class="p-6 rounded-xl bg-[#231834]/50 border border-white/10">
+<h3 class="text-white text-lg font-bold mb-4">Earned Badges</h3>
+<div class="grid grid-cols-[repeat(auto-fill,minmax(64px,1fr))] gap-4">
+<div class="flex flex-col items-center gap-2 text-center">
+<div class="w-16 h-16 bg-center bg-no-repeat bg-contain rounded-lg" data-alt="10 Wins Streak Badge" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCShmv3hQnE2Yt_SxbPm1hxXOrKhxEwKWuP2mLRDlVBclhimmgQThuKg_Ckp6TupfRN6NnpOCwj0sD3Po8dVlJVQeWMpI2iR-n6ZcAjh1OiGfpA-rXECZlLLoLdc-i0Ixa3W92qYtwMCYWyEHuEnPe3l42YBgpaYKh7AkIhaubjYg-xl4Wft5OIa178shnIYMNMhNS9Lp-Sp9bJ8j-TATEapZtxPT-fhX6beu0TgUHDUKOBGKjkL67UHRNGm9neyVAL2RZ4nPSHlK8");'></div>
+<p class="text-xs text-[#a790cb]">10 Wins</p>
+</div>
+<div class="flex flex-col items-center gap-2 text-center">
+<div class="w-16 h-16 bg-center bg-no-repeat bg-contain rounded-lg" data-alt="Flawless Victory Badge" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCYaKvnkz_LdOjCIIqARRuYIBTEhhbq_VyzKsdQvncw7azyRj9jWXGZ9i2TGFV74QGzjURhfxs-b348w0Nx_99rTHmtJqQF2t3UBDmw4j3gR2eFo7PpMHYAr1NLaCurRbBkt9pCBLL7Fddw36xGvL5AxogVpSyV10bcxH0LMvKJj04s43MLFMOSfLK3jrzaOb_q2SjTowZzFpXoqfgI3uw1IE35lEfwvX5NLKiSAc6zSK6eW4Z3GLLWMAfoumwyx8b21NqV6R-OZ-g");'></div>
+<p class="text-xs text-[#a790cb]">Flawless</p>
+</div>
+<div class="flex flex-col items-center gap-2 text-center">
+<div class="w-16 h-16 bg-center bg-no-repeat bg-contain rounded-lg" data-alt="Top 100 Player Badge" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuD3doNHCPzFeECSWxLlgSRQQrb3flNRebA2t2oh0V6w2lUHicbR3qX0bb1SXZQ-fwzqst0GEj0JgM7-hnNFOU9GR4ahSpJ8H7VhfklP1xczbb6PZeGRs0Db33pFUFt3JrNM1gv8am8bGygbYbRv6BRwo_SoBVfFmcth32dgFqoSjGi5yNXRFjqukoE-DZ8XccY3BTqThGEdnWU-v5c1AfOkADTfRRaFkupUh9XLk7AC7Whb0Khw-7zsBtRgQXOKn-aKVjZoWzdQ544");'></div>
+<p class="text-xs text-[#a790cb]">Top 100</p>
+</div>
+<div class="flex flex-col items-center gap-2 text-center">
+<div class="w-16 h-16 bg-center bg-no-repeat bg-contain rounded-lg opacity-30" data-alt="Locked Badge" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBwFYMH9zcK8epYVL8DgAXgYB7319un4Ii6XH9cAey1EUXMvM3-l_Tdb45K4a7svbP4atRH2skqlPpTnVI17sJueTe92O-XuCXV62nbmbUVn56LVqD9785C9vqJ4xMMs44Zfb95aYZs9kcjqrlLLu9oJbAGHKwyht69RzEgETx49v9m5uxGVUq-oK8vkSR388Zorny01c5lrGzTo7Xt6t7A_Jo34Zt0weiS6p9j9jKM7wqsxRk0ySAH0zaZ7vvJqOLof6Oq86iLr6U");'></div>
+<p class="text-xs text-[#a790cb]/50">Locked</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Wallet & Actions -->
+<div class="lg:col-span-2 flex flex-col gap-6">
+<!-- Main Action Button -->
+<div class="rounded-xl bg-primary/20 border border-primary p-6 flex flex-col items-center justify-center text-center">
+<h2 class="text-white text-3xl font-bold mb-2">Ready to Play?</h2>
+<p class="text-[#a790cb] mb-6">Jump into the arena and test your skills against the best.</p>
+<button class="w-full max-w-xs flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-14 px-6 bg-primary text-white text-lg font-bold leading-normal tracking-[0.015em] hover:bg-primary/80 transition-colors shadow-[0_0_20px_theme(colors.primary/0.5)]">
+<span class="truncate">Find a Match</span>
+</button>
+</div>
+<!-- Wallet Card -->
+<div class="p-6 rounded-xl bg-[#231834]/50 border border-white/10">
+<h3 class="text-white text-lg font-bold mb-4">Wallet</h3>
+<div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 p-4 rounded-lg bg-[#312249]">
+<div>
+<p class="text-[#a790cb] text-sm font-normal leading-normal">Current Balance</p>
+<p class="text-white text-2xl font-bold leading-tight tracking-[-0.015em]">1.5 ETH</p>
+<p class="text-[#a790cb] text-sm font-mono leading-normal mt-1">0x1234...5678</p>
+</div>
+<div class="flex items-center gap-3 w-full sm:w-auto">
+<button class="flex-1 sm:flex-none flex min-w-[84px] cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-lg h-10 px-4 bg-primary/20 text-white text-sm font-bold leading-normal tracking-[0.015em] hover:bg-primary/40 transition-colors">
+<span class="material-symbols-outlined text-base">add</span>
+<span class="truncate">Deposit</span>
+</button>
+<button class="flex-1 sm:flex-none flex min-w-[84px] cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-lg h-10 px-4 bg-[#312249] text-white text-sm font-bold leading-normal tracking-[0.015em] border border-white/20 hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined text-base">remove</span>
+<span class="truncate">Withdraw</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Transaction History -->
+<div class="p-6 rounded-xl bg-[#231834]/50 border border-white/10">
+<h3 class="text-white text-lg font-bold mb-4">Recent Transactions</h3>
+<div class="flex flex-col gap-3">
+<div class="flex items-center justify-between p-3 rounded-lg hover:bg-white/5 transition-colors">
+<div class="flex items-center gap-3">
+<div class="flex items-center justify-center size-10 rounded-full bg-green-500/20 text-green-400">
+<span class="material-symbols-outlined">south_west</span>
+</div>
+<div>
+<p class="text-white font-medium">Match Win</p>
+<p class="text-[#a790cb] text-sm">vs Player_ABC</p>
+</div>
+</div>
+<div class="text-right">
+<p class="font-medium text-green-400">+0.05 ETH</p>
+<p class="text-sm text-[#a790cb]">2 min ago</p>
+</div>
+</div>
+<div class="flex items-center justify-between p-3 rounded-lg hover:bg-white/5 transition-colors">
+<div class="flex items-center gap-3">
+<div class="flex items-center justify-center size-10 rounded-full bg-red-500/20 text-red-400">
+<span class="material-symbols-outlined">north_east</span>
+</div>
+<div>
+<p class="text-white font-medium">Match Loss</p>
+<p class="text-[#a790cb] text-sm">vs EliteGamer42</p>
+</div>
+</div>
+<div class="text-right">
+<p class="font-medium text-red-400">-0.05 ETH</p>
+<p class="text-sm text-[#a790cb]">15 min ago</p>
+</div>
+</div>
+<div class="flex items-center justify-between p-3 rounded-lg hover:bg-white/5 transition-colors">
+<div class="flex items-center gap-3">
+<div class="flex items-center justify-center size-10 rounded-full bg-blue-500/20 text-blue-400">
+<span class="material-symbols-outlined">add_card</span>
+</div>
+<div>
+<p class="text-white font-medium">Deposit</p>
+<p class="text-[#a790cb] text-sm">From 0xabcd...efgh</p>
+</div>
+</div>
+<div class="text-right">
+<p class="font-medium text-blue-400">+1.5 ETH</p>
+<p class="text-sm text-[#a790cb]">1 hour ago</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</div>
+</body></html>

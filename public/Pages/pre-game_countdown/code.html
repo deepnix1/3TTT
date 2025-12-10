@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Pre-Game Countdown</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#833cf6",
+              "background-light": "#f7f5f8",
+              "background-dark": "#171022",
+            },
+            fontFamily: {
+              "display": ["Space Grotesk", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .tic-tac-toe-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: repeat(3, 1fr);
+            gap: 1.5rem; /* 6px */
+        }
+        .tic-tac-toe-cell {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: repeat(3, 1fr);
+            gap: 0.375rem; /* 1.5px */
+        }
+        .tic-tac-toe-sub-cell {
+            width: 1rem;
+            height: 1rem;
+            background-color: rgba(131, 60, 246, 0.1);
+        }
+    </style>
+</head>
+<body class="font-display">
+<div class="relative flex h-screen w-full flex-col items-center justify-center bg-background-light dark:bg-background-dark overflow-hidden">
+<!-- Blurred Background Tic-Tac-Toe Grid -->
+<div class="absolute inset-0 z-0 flex items-center justify-center opacity-10 blur-md scale-150">
+<div class="tic-tac-toe-grid">
+<div class="tic-tac-toe-cell"><div class="tic-tac-toe-sub-cell"></div><div class="tic-tac-toe-sub-cell"></div><div class="tic-tac-toe-sub-cell"></div><div class="tic-tac-toe-sub-cell"></div><div class="tic-tac-toe-sub-cell"></div><div class="tic-tac-toe-sub-cell"></div><div class="tic-tac-toe-sub-cell"></div><div class="tic-tac-toe-sub-cell"></div><div class="tic-tac-toe-sub-cell"></div></div>
+<div class="tic-tac-toe-cell"><div class="tic-tac-toe-sub-cell"></div><div class="tic-tac-toe-sub-cell"></div><div class="tic-tac-toe-sub-cell"></div><div class="tic-tac-toe-sub-cell"></div><div class="tic-tac-toe-sub-cell"></div><div class="tic-tac-toe-sub-cell"></div><div class="tic-tac-toe-sub-cell"></div><div class="tic-tac-toe-sub-cell"></div><div class="tic-tac-toe-sub-cell"></div></div>
+<div class="tic-tac-toe-cell"><div class="tic-tac-toe-sub-cell"></div><div class="tic-tac-toe-sub-cell"></div><div class="tic-tac-toe-sub-cell"></div><div class="tic-tac-toe-sub-cell"></div><div class="tic-tac-toe-sub-cell"></div><div class="tic-tac-toe-sub-cell"></div><div class="tic-tac-toe-sub-cell"></div><div class="tic-tac-toe-sub-cell"></div><div class="tic-tac-toe-sub-cell"></div></div>
+<div class="tic-tac-toe-cell"><div class="tic-tac-toe-sub-cell"></div><div class="tic-tac-toe-sub-cell"></div><div class="tic-tac-toe-sub-cell"></div><div class="tic-tac-toe-sub-cell"></div><div class="tic-tac-toe-sub-cell"></div><div class="tic-tac-toe-sub-cell"></div><div class="tic-tac-toe-sub-cell"></div><div class="tic-tac-toe-sub-cell"></div><div class="tic-tac-toe-sub-cell"></div></div>
+<div class="tic-tac-toe-cell"><div class="tic-tac-toe-sub-cell"></div><div class="tic-tac-toe-sub-cell"></div><div class="tic-tac-toe-sub-cell"></div><div class="tic-tac-toe-sub-cell"></div><div class="tic-tac-toe-sub-cell"></div><div class="tic-tac-toe-sub-cell"></div><div class="tic-tac-toe-sub-cell"></div><div class="tic-tac-toe-sub-cell"></div><div class="tic-tac-toe-sub-cell"></div></div>
+<div class="tic-tac-toe-cell"><div class="tic-tac-toe-sub-cell"></div><div class="tic-tac-toe-sub-cell"></div><div class="tic-tac-toe-sub-cell"></div><div class="tic-tac-toe-sub-cell"></div><div class="tic-tac-toe-sub-cell"></div><div class="tic-tac-toe-sub-cell"></div><div class="tic-tac-toe-sub-cell"></div><div class="tic-tac-toe-sub-cell"></div><div class="tic-tac-toe-sub-cell"></div></div>
+<div class="tic-tac-toe-cell"><div class="tic-tac-toe-sub-cell"></div><div class="tic-tac-toe-sub-cell"></div><div class="tic-tac-toe-sub-cell"></div><div class="tic-tac-toe-sub-cell"></div><div class="tic-tac-toe-sub-cell"></div><div class="tic-tac-toe-sub-cell"></div><div class="tic-tac-toe-sub-cell"></div><div class="tic-tac-toe-sub-cell"></div><div class="tic-tac-toe-sub-cell"></div></div>
+<div class="tic-tac-toe-cell"><div class="tic-tac-toe-sub-cell"></div><div class="tic-tac-toe-sub-cell"></div><div class="tic-tac-toe-sub-cell"></div><div class="tic-tac-toe-sub-cell"></div><div class="tic-tac-toe-sub-cell"></div><div class="tic-tac-toe-sub-cell"></div><div class="tic-tac-toe-sub-cell"></div><div class="tic-tac-toe-sub-cell"></div><div class="tic-tac-toe-sub-cell"></div></div>
+<div class="tic-tac-toe-cell"><div class="tic-tac-toe-sub-cell"></div><div class="tic-tac-toe-sub-cell"></div><div class="tic-tac-toe-sub-cell"></div><div class="tic-tac-toe-sub-cell"></div><div class="tic-tac-toe-sub-cell"></div><div class="tic-tac-toe-sub-cell"></div><div class="tic-tac-toe-sub-cell"></div><div class="tic-tac-toe-sub-cell"></div><div class="tic-tac-toe-sub-cell"></div></div>
+</div>
+</div>
+<div class="relative z-10 flex h-full grow flex-col items-center justify-center p-4 sm:p-6 lg:p-8">
+<div class="flex max-w-lg flex-col items-center text-center">
+<!-- HeadlineText -->
+<h1 class="text-3xl font-bold tracking-tight text-white sm:text-4xl md:text-5xl">Prepare for Battle</h1>
+<!-- Countdown Timer -->
+<div class="relative my-12 flex h-48 w-48 items-center justify-center sm:h-64 sm:w-64">
+<div class="absolute inset-0 rounded-full border-4 border-primary/20"></div>
+<div class="absolute inset-2 rounded-full border-4 border-primary/40"></div>
+<div class="absolute inset-4 rounded-full border-4 border-primary/60"></div>
+<span class="text-7xl font-bold text-primary sm:text-9xl">3</span>
+</div>
+<!-- Timer component repurposed for a different layout -->
+<div class="flex w-full max-w-sm flex-col items-center gap-4">
+<div class="flex w-full items-center justify-center rounded-lg bg-primary/20 px-6 py-4">
+<p class="text-xl font-bold tracking-wide text-white">Match starts in...</p>
+</div>
+<div class="flex w-full gap-4">
+<div class="flex grow basis-0 flex-col items-stretch gap-2">
+<div class="flex h-16 grow items-center justify-center rounded-lg bg-primary/20 px-3">
+<p class="text-3xl font-bold text-white">00</p>
+</div>
+<div class="flex items-center justify-center"><p class="text-sm font-normal text-white/70">Hours</p></div>
+</div>
+<div class="flex grow basis-0 flex-col items-stretch gap-2">
+<div class="flex h-16 grow items-center justify-center rounded-lg bg-primary/20 px-3">
+<p class="text-3xl font-bold text-white">00</p>
+</div>
+<div class="flex items-center justify-center"><p class="text-sm font-normal text-white/70">Minutes</p></div>
+</div>
+<div class="flex grow basis-0 flex-col items-stretch gap-2">
+<div class="flex h-16 grow items-center justify-center rounded-lg bg-primary px-3 shadow-lg shadow-primary/30">
+<p class="text-3xl font-bold text-white">03</p>
+</div>
+<div class="flex items-center justify-center"><p class="text-sm font-bold text-primary">Seconds</p></div>
+</div>
+</div>
+</div>
+<!-- TitleText -->
+<h2 class="mt-12 text-2xl font-bold tracking-wider text-white sm:text-3xl">You are X</h2>
+</div>
+</div>
+</div>
+</body></html>

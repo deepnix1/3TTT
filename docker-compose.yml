@@ -1,0 +1,181 @@
+version: '3.8'
+
+services:
+  # PostgreSQL Database
+  postgres:
+    image: postgres:16-alpine
+    container_name: uttt-postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: uttt_canton
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Redis for matchmaking queues
+  redis:
+    image: redis:7-alpine
+    container_name: uttt-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Backend API + WebSocket Server
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: uttt-backend
+    ports:
+      - "8080:8080"
+    environment:
+      DATABASE_URL: "postgresql://postgres:postgres@postgres:5432/uttt_canton?schema=public"
+      REDIS_URL: "redis://redis:6379"
+      JWT_SECRET: "your-super-secret-jwt-key-change-in-production-min-32-chars"
+      GOOGLE_CLIENT_ID: "${GOOGLE_CLIENT_ID}"
+      GOOGLE_CLIENT_SECRET: "${GOOGLE_CLIENT_SECRET}"
+      PORT: "8080"
+      NODE_ENV: "development"
+      CMC_API_KEY: "${CMC_API_KEY}"
+      CMC_API_URL: "https://pro-api.coinmarketcap.com/v1/cryptocurrency/quotes/latest"
+      COINGECKO_API_URL: "https://api.coingecko.com/api/v3/simple/price"
+      CANTON_PARTICIPANT_HOST: "localhost"
+      CANTON_PARTICIPANT_PORT: "5011"
+      AVERAGE_GAME_DURATION_MINUTES: "7"
+      ORGANIZER_FEE_PERCENT: "0.05"
+      MAINTENANCE_MODE: "false"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    volumes: []
+    command: sh -c "npx prisma generate && npx prisma db push --accept-data-loss && npx tsx src/index.ts"
+
+  # Frontend Next.js App
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: uttt-frontend
+    ports:
+      - "3000:3000"
+    environment:
+      NEXT_PUBLIC_API_URL: "http://localhost:8080"
+      NEXT_PUBLIC_WS_URL: "ws://localhost:8080"
+      NEXT_PUBLIC_GOOGLE_CLIENT_ID: "311796118207-nm8o50d2pioq8l7jra72f7mv1lo3878s.apps.googleusercontent.com"
+    depends_on:
+      - backend
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+      - /app/.next
+
+volumes:
+  postgres_data:
+  redis_data:
+
+
+
+services:
+  # PostgreSQL Database
+  postgres:
+    image: postgres:16-alpine
+    container_name: uttt-postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: uttt_canton
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Redis for matchmaking queues
+  redis:
+    image: redis:7-alpine
+    container_name: uttt-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Backend API + WebSocket Server
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: uttt-backend
+    ports:
+      - "8080:8080"
+    environment:
+      DATABASE_URL: "postgresql://postgres:postgres@postgres:5432/uttt_canton?schema=public"
+      REDIS_URL: "redis://redis:6379"
+      JWT_SECRET: "your-super-secret-jwt-key-change-in-production-min-32-chars"
+      GOOGLE_CLIENT_ID: "${GOOGLE_CLIENT_ID}"
+      GOOGLE_CLIENT_SECRET: "${GOOGLE_CLIENT_SECRET}"
+      PORT: "8080"
+      NODE_ENV: "development"
+      CMC_API_KEY: "${CMC_API_KEY}"
+      CMC_API_URL: "https://pro-api.coinmarketcap.com/v1/cryptocurrency/quotes/latest"
+      COINGECKO_API_URL: "https://api.coingecko.com/api/v3/simple/price"
+      CANTON_PARTICIPANT_HOST: "localhost"
+      CANTON_PARTICIPANT_PORT: "5011"
+      AVERAGE_GAME_DURATION_MINUTES: "7"
+      ORGANIZER_FEE_PERCENT: "0.05"
+      MAINTENANCE_MODE: "false"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    volumes: []
+    command: sh -c "npx prisma generate && npx prisma db push --accept-data-loss && npx tsx src/index.ts"
+
+  # Frontend Next.js App
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: uttt-frontend
+    ports:
+      - "3000:3000"
+    environment:
+      NEXT_PUBLIC_API_URL: "http://localhost:8080"
+      NEXT_PUBLIC_WS_URL: "ws://localhost:8080"
+      NEXT_PUBLIC_GOOGLE_CLIENT_ID: "311796118207-nm8o50d2pioq8l7jra72f7mv1lo3878s.apps.googleusercontent.com"
+    depends_on:
+      - backend
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+      - /app/.next
+
+volumes:
+  postgres_data:
+  redis_data:
+
+
